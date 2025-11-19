@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Triagem de Emergência - PMESP/CBESP</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🚑</text></svg>">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <div class="logo-section">
+                <div class="logo">
+                    <i class="fas fa-ambulance"></i>
+                </div>
+                <div class="header-text">
+                    <h1>POLÍCIA MILITAR DO ESTADO DE SÃO PAULO</h1>
+                    <p>CORPO DE BOMBEIROS DO ESTADO DE SÃO PAULO</p>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <!-- Botão para ver ocorrências salvas -->
+        <div class="card" style="margin-bottom: 20px;">
+            <button id="view-saved-btn" class="btn" style="width: 100%;">
+                <i class="fas fa-folder-open"></i> Ver Ocorrências Salvas
+            </button>
+        </div>
+
+        <div class="card">
+            <div class="card-header">
+                <div class="card-title">Dados da Ocorrência</div>
+                <button id="save-initial-btn" class="btn btn-success btn-small">
+                    <i class="fas fa-save"></i> Salvar Dados Iniciais
+                </button>
+            </div>
+            <div class="form-group">
+                <label class="form-label" for="talao">Número do Talão *</label>
+                <input type="text" id="talao" class="form-control" placeholder="Digite o número do talão" required>
+            </div>
+            <div class="grid-2">
+                <div class="form-group">
+                    <label class="form-label" for="viatura">Viatura em Atendimento *</label>
+                    <input type="text" id="viatura" class="form-control" placeholder="Ex: URA-1234" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="socorrista">Nome do Socorrista *</label>
+                    <input type="text" id="socorrista" class="form-control" placeholder="Seu nome completo" required>
+                </div>
+            </div>
+            <div class="grid-3">
+                <div class="form-group">
+                    <label class="form-label" for="km-inicial">KM Inicial *</label>
+                    <input type="number" id="km-inicial" class="form-control" placeholder="Ex: 12345" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="km-local">KM Local *</label>
+                    <input type="number" id="km-local" class="form-control" placeholder="Ex: 12350" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="km-base">KM Base</label>
+                    <input type="number" id="km-base" class="form-control" placeholder="Preenchido no encerramento" disabled>
+                    <small style="color: #6c757d; font-size: 12px;">⚠️ Será preenchido ao encerrar a ocorrência</small>
+                </div>
+            </div>
+            <div class="form-group">
+                <label class="form-label" for="local">Local da Ocorrência *</label>
+                <input type="text" id="local" class="form-control" placeholder="Endereço completo" required>
+            </div>
+            <div class="form-group">
+                <label class="form-label" for="historico">Histórico do Local</label>
+                <textarea id="historico" class="form-control" rows="3" placeholder="Descreva o histórico do local..."></textarea>
+            </div>
+        </div>
+
+        <!-- Dados da Vítima -->
+        <div class="card">
+            <div class="card-header">
+                <div class="card-title">Dados da Vítima</div>
+            </div>
+            <div class="form-group">
+                <label class="form-label" for="nome-vitima">Nome Completo da Vítima *</label>
+                <input type="text" id="nome-vitima" class="form-control" placeholder="Nome completo" required>
+            </div>
+            <div class="grid-2">
+                <div class="form-group">
+                    <label class="form-label" for="documento-vitima">Documento (RG/CPF) *</label>
+                    <input type="text" id="documento-vitima" class="form-control" placeholder="Ex: 123.456.789-00" required>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="idade-vitima">Idade</label>
+                    <input type="number" id="idade-vitima" class="form-control" placeholder="Ex: 45">
+                </div>
+            </div>
+            <div class="form-group">
+                <label class="form-label" for="endereco-vitima">Endereço Residencial da Vítima *</label>
+                <input type="text" id="endereco-vitima" class="form-control" placeholder="Rua, número, bairro, cidade" required>
+            </div>
+            <div class="grid-2">
+                <div class="form-group">
+                    <label class="form-label" for="telefone-vitima">Telefone para Contato</label>
+                    <input type="tel" id="telefone-vitima" class="form-control" placeholder="(11) 98765-4321">
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="contato-emergencia">Contato de Emergência</label>
+                    <input type="tel" id="contato-emergencia" class="form-control" placeholder="(11) 91234-5678">
+                </div>
+            </div>
+        </div>
+
+        <div class="tab-container">
+            <div class="tab active" data-tab="avc">AVC</div>
+            <div class="tab" data-tab="iam">IAM</div>
+            <!-- Espaço reservado para futuras ocorrências -->
+            <div class="tab disabled" data-tab="trauma" title="Em breve">
+                <i class="fas fa-lock"></i> Trauma
+            </div>
+            <div class="tab disabled" data-tab="outros" title="Em breve">
+                <i class="fas fa-lock"></i> Outros
+            </div>
+        </div>
+
+        <!-- AVC Tab Content -->
+        <div id="avc-content" class="tab-content">
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-title">Identificação de AVC (Acidente Vascular Cerebral)</div>
+                </div>
+                
+                <div class="symptom-group">
+                    <div class="symptom-title">SORRISO - Peça para a pessoa sorrir</div>
+                    <div class="symptom-options">
+                        <label class="symptom-option">
+                            <input type="radio" name="sorriso" value="normal"> Boca normal/simétrica
+                        </label>
+                        <label class="symptom-option">
+                            <input type="radio" name="sorriso" value="torto"> Boca torta/assimétrica
+                        </label>
+                    </div>
+                </div>
+                
+                <div class="symptom-group">
+                    <div class="symptom-title">ABRAÇO - Peça para levantar os braços</div>
+                    <div class="symptom-options">
+                        <label class="symptom-option">
+                            <input type="radio" name="braco" value="normal"> Ambos os braços se movem igualmente
+                        </label>
+                        <label class="symptom-option">
+                            <input type="radio" name="braco" value="fraco"> Um braço mais fraco ou não se move
+                        </label>
+                    </div>
+                </div>
+                
+                <div class="symptom-group">
+                    <div class="symptom-title">MÚSICA - Peça para cantar ou repetir uma frase</div>
+                    <div class="symptom-options">
+                        <label class="symptom-option">
+                            <input type="radio" name="fala" value="normal"> Fala clara e compreensível
+                        </label>
+                        <label class="symptom-option">
+                            <input type="radio" name="fala" value="dificuldade"> Dificuldade na fala ou compreensão
+                        </label>
+                    </div>
+                </div>
+                
+                <div class="symptom-group">
+                    <div class="symptom-title">OUTROS SINTOMAS</div>
+                    <div class="symptom-options">
+                        <label class="symptom-option">
+                            <input type="checkbox" name="outros-avc" value="visao"> Alteração súbita na visão
+                        </label>
+                        <label class="symptom-option">
+                            <input type="checkbox" name="outros-avc" value="equilibrio"> Perda de equilíbrio ou coordenação
+                        </label>
+                        <label class="symptom-option">
+                            <input type="checkbox" name="outros-avc" value="dor-cabeca"> Dor de cabeça intensa e súbita
+                        </label>
+                        <label class="symptom-option">
+                            <input type="checkbox" name="outros-avc" value="confusao"> Confusão mental
+                        </label>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- IAM Tab Content -->
+        <div id="iam-content" class="tab-content hidden">
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-title">Identificação de IAM (Infarto Agudo do Miocárdio)</div>
+                </div>
+                
+                <div class="symptom-group">
+                    <div class="symptom-title">DOR NO PEITO</div>
+                    <div class="symptom-options">
+                        <label class="symptom-option">
+                            <input type="radio" name="dor-peito" value="ausente"> Ausente
+                        </label>
+                        <label class="symptom-option">
+                            <input type="radio" name="dor-peito" value="leve"> Leve
+                        </label>
+                        <label class="symptom-option">
+                            <input type="radio" name="dor-peito" value="moderada"> Moderada
+                        </label>
+                        <label class="symptom-option">
+                            <input type="radio" name="dor-peito" value="intensa"> Intensa
+                        </label>
+                    </div>
+                </div>
+                
+                <div class="symptom-group">
+                    <div class="symptom-title">IRRADIAÇÃO DA DOR</div>
+                    <div class="symptom-options">
+                        <label class="symptom-option">
+                            <input type="checkbox" name="irradiacao" value="braco-esquerdo"> Braço esquerdo
+                        </label>
+                        <label class="symptom-option">
+                            <input type="checkbox" name="irradiacao" value="ambos-bracos"> Ambos os braços
+                        </label>
+                        <label class="symptom-option">
+                            <input type="checkbox" name="irradiacao" value="mandibula"> Mandíbula/pescoço
+                        </label>
+                        <label class="symptom-option">
+                            <input type="checkbox" name="irradiacao" value="costas"> Costas
+                        </label>
+                    </div>
+                </div>
+                
+                <div class="symptom-group">
+                    <div class="symptom-title">OUTROS SINTOMAS</div>
+                    <div class="symptom-options">
+                        <label class="symptom-option">
+                            <input type="checkbox" name="outros-iam" value="nauseas"> Náuseas/vômitos
+                        </label>
+                        <label class="symptom-option">
+                            <input type="checkbox" name="outros-iam" value="dor-abdominal"> Dores abdominais
+                        </label>
+                        <label class="symptom-option">
+                            <input type="checkbox" name="outros-iam" value="fraqueza"> Sensação de fraqueza
+                        </label>
+                        <label class="symptom-option">
+                            <input type="checkbox" name="outros-iam" value="desmaio"> Desmaios repentinos
+                        </label>
+                        <label class="symptom-option">
+                            <input type="checkbox" name="outros-iam" value="suor"> Suor excessivo
+                        </label>
+                        <label class="symptom-option">
+                            <input type="checkbox" name="outros-iam" value="palidez"> Palidez
+                        </label>
+                        <label class="symptom-option">
+                            <input type="checkbox" name="outros-iam" value="falta-ar"> Falta de ar
+                        </label>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Template para futuras ocorrências -->
+        <div id="trauma-content" class="tab-content hidden">
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-title">Identificação de Trauma</div>
+                </div>
+                <p style="text-align: center; padding: 40px; color: #6c757d;">
+                    <i class="fas fa-tools fa-3x" style="margin-bottom: 20px;"></i><br>
+                    <strong>Em Desenvolvimento</strong><br>
+                    Esta seção estará disponível em breve.
+                </p>
+            </div>
+        </div>
+
+        <div id="outros-content" class="tab-content hidden">
+            <div class="card">
+                <div class="card-header">
+                    <div class="card-title">Outras Ocorrências</div>
+                </div>
+                <p style="text-align: center; padding: 40px; color: #6c757d;">
+                    <i class="fas fa-tools fa-3x" style="margin-bottom: 20px;"></i><br>
+                    <strong>Em Desenvolvimento</strong><br>
+                    Esta seção estará disponível em breve.
+                </p>
+            </div>
+        </div>
+
+        <div id="result-content" class="hidden">
+            <div class="result-card">
+                <div class="result-title">Resultado da Triagem</div>
+                <div class="result-subtitle" id="result-condition">Condição Identificada: <span id="condition-value"></span></div>
+                <div class="result-details">
+                    <p id="result-priority">Prioridade: <span id="priority-value"></span></p>
+                    <p id="result-time">Tempo crítico: <span id="time-value"></span></p>
+                    <p id="result-actions">Ações recomendadas: <span id="actions-value"></span></p>
+                </div>
+            </div>
+            
+            <div class="export-section">
+                <button id="export-pdf" class="btn btn-success">
+                    <i class="fas fa-file-pdf"></i> Exportar para PDF
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de Ocorrências Salvas -->
+    <div id="saved-modal" class="modal hidden">
+        <div class="modal-content" style="max-width: 900px;">
+            <div class="modal-header">
+                <h2>Ocorrências Salvas</h2>
+                <button id="close-modal" class="close-modal">&times;</button>
+            </div>
+            <div id="saved-list" class="modal-body">
+                <!-- Lista será preenchida dinamicamente -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de Encerramento -->
+    <div id="edit-modal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Encerrar Ocorrência</h2>
+                <button id="close-edit-modal" class="close-modal" type="button">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="alert-info" style="background-color: #e3f2fd; padding: 15px; border-radius: 8px; margin-bottom: 20px; border-left: 4px solid #2196F3;">
+                    <strong>📋 Talão:</strong> <span id="modal-talao"></span><br>
+                    <strong>👤 Vítima:</strong> <span id="modal-vitima"></span><br>
+                    <strong>🚑 Tipo:</strong> <span id="modal-tipo"></span>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label" for="edit-km-base">KM Base (Encerramento) *</label>
+                    <input type="number" id="edit-km-base" class="form-control" placeholder="Ex: 12355" required>
+                    <small style="color: #6c757d; font-size: 12px;">Informe a quilometragem ao retornar à base</small>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="edit-observacoes">Observações Finais</label>
+                    <textarea id="edit-observacoes" class="form-control" rows="4" placeholder="Descreva o desfecho do atendimento, hospital de destino, etc..."></textarea>
+                </div>
+                <div style="display: flex; gap: 10px; margin-top: 20px;">
+                    <button id="save-edit-btn" type="button" class="btn btn-success" style="flex: 1; position: relative; z-index: 100;">
+                        <i class="fas fa-check-circle"></i> Encerrar Ocorrência
+                    </button>
+                    <button id="cancel-edit-btn" type="button" class="btn" style="flex: 1; position: relative; z-index: 100;">
+                        <i class="fas fa-times"></i> Cancelar
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="footer">
+        <button id="reset-btn" class="btn">
+            <i class="fas fa-redo"></i> Reiniciar
+        </button>
+        <button id="evaluate-btn" class="btn btn-success">
+            <i class="fas fa-stethoscope"></i> Avaliar Vítima
+        </button>
+    </div>
+
+    <script src="utils.js"></script>
+    <script src="storage.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
