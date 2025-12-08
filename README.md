@@ -103,7 +103,7 @@ O deploy é realizado automaticamente quando há mudanças na branch `main`:
 4. **Verificar Deploy**:
    - Após o push na branch `main`, o workflow inicia automaticamente
    - Acompanhe o progresso na aba `Actions`
-   - Quando concluído, acesse a URL: `https://seu-usuario.github.io/IAM-AVC/`
+   - Quando concluído, acesse a URL: `https://brefire79.github.io/IAM-AVC/`
 
 ### Características do Deploy
 
