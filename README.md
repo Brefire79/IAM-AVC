@@ -11,6 +11,7 @@ Sistema web para triagem e registro de ocorrências de emergência médica, dese
 - [Sobre o Projeto](#sobre-o-projeto)
 - [Funcionalidades](#funcionalidades)
 - [Tecnologias](#tecnologias)
+- [Deploy no GitHub Pages](#-deploy-no-github-pages)
 - [Como Usar](#como-usar)
 - [Estrutura do Projeto](#estrutura-do-projeto)
 - [Fluxo de Trabalho](#fluxo-de-trabalho)
@@ -71,6 +72,46 @@ O **Sistema de Triagem de Emergência** foi desenvolvido para otimizar o registr
 - **JavaScript (Vanilla)**: Lógica e interatividade
 - **Font Awesome**: Ícones
 - **LocalStorage API**: Armazenamento local
+
+## 🌐 Deploy no GitHub Pages
+
+Este projeto está configurado para deploy automático no GitHub Pages através de GitHub Actions.
+
+### Acesso Online
+
+Acesse o sistema diretamente pelo navegador:
+**🔗 [https://brefire79.github.io/IAM-AVC/](https://brefire79.github.io/IAM-AVC/)**
+
+### Configuração do Deploy
+
+O deploy é realizado automaticamente quando há mudanças na branch `main`:
+
+1. **Pré-requisitos**:
+   - O repositório deve ter o GitHub Pages habilitado nas configurações
+   - As permissões do workflow devem estar configuradas
+
+2. **Configurar GitHub Pages**:
+   - Acesse: `Settings` → `Pages` no seu repositório
+   - Em **Source**, selecione: `GitHub Actions`
+   - O workflow `.github/workflows/deploy.yml` será executado automaticamente
+
+3. **Deploy Manual**:
+   - Acesse a aba `Actions` no GitHub
+   - Selecione o workflow "Deploy to GitHub Pages"
+   - Clique em `Run workflow` para fazer deploy manual
+
+4. **Verificar Deploy**:
+   - Após o push na branch `main`, o workflow inicia automaticamente
+   - Acompanhe o progresso na aba `Actions`
+   - Quando concluído, acesse a URL: `https://seu-usuario.github.io/IAM-AVC/`
+
+### Características do Deploy
+
+- ✅ Deploy automático a cada push na branch `main`
+- ✅ Deploy manual disponível via workflow_dispatch
+- ✅ Uso de artefatos do GitHub Pages
+- ✅ Configuração de permissões adequadas
+- ✅ Gerenciamento de concorrência para evitar deploys simultâneos
 
 ## 🚀 Como Usar
 
